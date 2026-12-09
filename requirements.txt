@@ -1,0 +1,7 @@
+
+#Python version: Python 3.13.5
+pypdf==7.2.0
+pyyaml==6.0.4
+sentence-transformers==6.3.0
+chromadb==1.5.9
+requests==2.34.2

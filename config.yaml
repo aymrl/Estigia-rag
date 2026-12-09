@@ -1,0 +1,33 @@
+documento:
+  ruta: data/Design_Book_of_Estigia.pdf
+
+troceado:
+  chunk_size: 800
+  chunk_overlap: 100
+
+embeddings:
+  modelo: intfloat/multilingual-e5-small
+  prefijo_pregunta: "query: "
+  prefijo_trozo: "passage: "
+
+indice:
+  ruta_bd: indice_db
+  nombre_coleccion: documento
+
+recuperacion:
+  top_k: 3
+
+generacion:
+  modelo: gemma3:1b
+  url: http://localhost:11434
+  temperatura: 0
+  max_tokens: 300
+  prompt: |
+    Responde a la pregunta usando solo la información del contexto.
+    Si la respuesta no está en el contexto, di que no lo sabes.
+    Responde en el mismo idioma en el que está escrita la pregunta.
+
+    Contexto:
+    {contexto}
+
+    Pregunta: {pregunta}
